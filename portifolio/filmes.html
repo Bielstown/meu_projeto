@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo de Filmes — Gabriel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --fundo: #0f0f0f;
+      --card: #1a1a1a;
+      --destaque: #e50914;
+      --texto: #e5e5e5;
+      --texto-suave: #8c8c8c;
+      --borda: #2a2a2a;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .topo {
+      background: linear-gradient(180deg, #1a1a1a 0%, transparent 100%);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topo .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topo .assistindo-como {
+      margin-left: auto;
+      margin-right: 8px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--destaque);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo:hover { color: #ff1a1a; }
+    .busca {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+    }
+    .busca input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      border: 1px solid var(--borda);
+      border-radius: 24px;
+      background: var(--card);
+      color: var(--texto);
+      font-size: 0.95rem;
+    }
+    .busca input::placeholder { color: var(--texto-suave); }
+    .busca input:focus {
+      outline: none;
+      border-color: var(--destaque);
+    }
+    .busca i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--texto-suave);
+      font-size: 1.1rem;
+    }
+    .btn-voltar {
+      color: var(--texto-suave);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-voltar:hover { color: var(--texto); background: var(--borda); }
+
+    .hero {
+      text-align: center;
+      padding: 2.5rem 0;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+    .hero p { margin: 0; color: var(--texto-suave); font-size: 1.05rem; }
+
+    .filtros {
+      padding: 0 0 1.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filtros .container {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      padding-bottom: 4px;
+    }
+    .filtro-btn {
+      flex-shrink: 0;
+      padding: 10px 20px;
+      border: 1px solid var(--borda);
+      border-radius: 24px;
+      background: var(--card);
+      color: var(--texto-suave);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filtro-btn:hover {
+      border-color: var(--destaque);
+      color: var(--destaque);
+    }
+    .filtro-btn.ativo {
+      background: var(--destaque);
+      border-color: var(--destaque);
+      color: #fff;
+    }
+
+    .grid-filmes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      padding-bottom: 3rem;
+    }
+    .card-filme {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--borda);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card-filme:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(229, 9, 20, 0.15);
+    }
+    .card-filme .poster-wrap {
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      background: #000;
+    }
+    .card-filme .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .card-filme:hover .poster-wrap img { transform: scale(1.05); }
+    .card-filme .nota {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.85);
+      color: #f5c518;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-filme .poster-wrap { position: relative; }
+    .card-filme .info {
+      padding: 1rem;
+    }
+    .card-filme .genero {
+      font-size: 0.75rem;
+      color: var(--destaque);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .card-filme .titulo {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-filme .ano { font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 8px; }
+    .card-filme .sinopse {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .nenhum {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--texto-suave);
+    }
+    .nenhum i { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
+
+    /* Tela inicial Netflix: Quem está assistindo? */
+    .tela-quem-assiste {
+      position: fixed;
+      inset: 0;
+      background: #141414;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .tela-quem-assiste.escondida {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .tela-quem-assiste .logo-netflix {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #e50914;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .tela-quem-assiste .logo-netflix:hover { color: #e50914; }
+    .tela-quem-assiste h2 {
+      font-size: clamp(1.5rem, 4vw, 3.5rem);
+      font-weight: 400;
+      color: #fff;
+      margin: 0 0 2.5rem;
+      letter-spacing: 0.02em;
+    }
+    .perfis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      max-width: 900px;
+    }
+    .perfil-item {
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .perfil-item:hover .avatar-perfil { border-color: #fff; }
+    .perfil-item:hover .nome-perfil { color: #fff; }
+    .perfil-item:focus-within .avatar-perfil { border-color: #fff; }
+    .avatar-perfil {
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      border: 3px solid transparent;
+      background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #808080;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .avatar-perfil img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .nome-perfil {
+      font-size: 1.1rem;
+      color: #808080;
+      margin: 0;
+      transition: color 0.2s;
+    }
+    .btn-gerenciar-perfis {
+      margin-top: 3rem;
+      padding: 10px 24px;
+      border: 1px solid #808080;
+      background: transparent;
+      color: #808080;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-gerenciar-perfis:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    @media (max-width: 576px) {
+      .grid-filmes { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .card-filme .titulo { font-size: 0.9rem; }
+      .card-filme .sinopse { -webkit-line-clamp: 2; line-clamp: 2; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Tela inicial estilo Netflix: Quem está assistindo? -->
+<div class="tela-quem-assiste" id="telaQuemAssiste">
+  <a href="filmes.html" class="logo-netflix">CATÁLOGO</a>
+  <h2>Quem está assistindo?</h2>
+  <div class="perfis">
+    <div class="perfil-item" tabindex="0" role="button" onclick="entrarComo('Gabriel')" onkeydown="if(event.key==='Enter') entrarComo('Gabriel')">
+      <div class="avatar-perfil"><i class="bi bi-person-fill"></i></div>
+      <p class="nome-perfil">Gabriel</p>
+    </div>
+    <div class="perfil-item" tabindex="0" role="button" onclick="entrarComo('Convidado')" onkeydown="if(event.key==='Enter') entrarComo('Convidado')">
+      <div class="avatar-perfil"><i class="bi bi-person"></i></div>
+      <p class="nome-perfil">Convidado</p>
+    </div>
+  </div>
+  <button type="button" class="btn-gerenciar-perfis">Gerenciar perfis</button>
+</div>
+
+<header class="topo">
+  <div class="container">
+    <a href="index.html" class="btn-voltar"><i class="bi bi-arrow-left"></i> Voltar ao portfólio</a>
+    <a href="filmes.html" class="logo"><i class="bi bi-film"></i> Catálogo de Filmes</a>
+    <span class="assistindo-como" id="assistindoComo" style="display: none; color: var(--texto-suave); font-size: 0.9rem;"></span>
+    <div class="busca">
+      <i class="bi bi-search"></i>
+      <input type="text" id="busca" placeholder="Buscar filmes..." oninput="filtrar()">
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Descubra filmes</h1>
+    <p>Busque por título, gênero ou ano. Dados de demonstração.</p>
+  </div>
+</section>
+
+<div class="filtros">
+  <div class="container">
+    <button type="button" class="filtro-btn ativo" data-genre="todos">Todos</button>
+    <button type="button" class="filtro-btn" data-genre="acao">Ação</button>
+    <button type="button" class="filtro-btn" data-genre="comedia">Comédia</button>
+    <button type="button" class="filtro-btn" data-genre="drama">Drama</button>
+    <button type="button" class="filtro-btn" data-genre="ficcao">Ficção</button>
+    <button type="button" class="filtro-btn" data-genre="terror">Terror</button>
+  </div>
+</div>
+
+<section class="container">
+  <div class="grid-filmes" id="gridFilmes"></div>
+  <div class="nenhum" id="nenhum" style="display: none;">
+    <i class="bi bi-film"></i>
+    <p>Nenhum filme encontrado. Tente outro termo ou gênero.</p>
+  </div>
+</section>
+
+<script>
+  var FILMES = [
+    { id: 1, titulo: 'O Poderoso Chefão', ano: 1972, genero: 'drama', nota: 9.2, sinopse: 'Don Vito Corleone lidera uma família mafiosa. Quando se recusa a entrar no tráfico de drogas, uma guerra violenta começa.', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' },
+    { id: 2, titulo: 'Interestelar', ano: 2014, genero: 'ficcao', nota: 8.6, sinopse: 'Uma equipe de exploradores viaja através de um buraco de minhoca no espaço na esperança de garantir a sobrevivência da humanidade.', img: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg' },
+    { id: 3, titulo: 'Um Sonho de Liberdade', ano: 1994, genero: 'drama', nota: 9.3, sinopse: 'Dois homens presos formam uma amizade ao longo dos anos, encontrando consolo e redenção através de atos de decência comum.', img: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg' },
+    { id: 4, titulo: 'Matrix', ano: 1999, genero: 'ficcao', nota: 8.7, sinopse: 'Um hacker descobre que a realidade é uma simulação e é recrutado para lutar contra as máquinas que dominam o mundo.', img: 'https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg' },
+    { id: 5, titulo: 'Os Incríveis', ano: 2004, genero: 'acao', nota: 8.0, sinopse: 'Uma família de super-heróis escondidos é forçada a voltar à ação para enfrentar um vilão e seu robô.', img: 'https://image.tmdb.org/t/p/w500/2LqaLgk4Z26KtCDxb1Z7F88B8PP.jpg' },
+    { id: 6, titulo: 'O Iluminado', ano: 1980, genero: 'terror', nota: 8.4, sinopse: 'Uma família se muda para um hotel isolado no inverno. O pai começa a enlouquecer sob a influência de forças sobrenaturais.', img: 'https://image.tmdb.org/t/p/w500/9fgh3Ns6iR7QY9R2wPqnMIRHQKu.jpg' },
+    { id: 7, titulo: 'De Volta para o Futuro', ano: 1985, genero: 'ficcao', nota: 8.5, sinopse: 'Marty McFly viaja no tempo acidentalmente e precisa garantir que seus pais se encontrem para não desaparecer.', img: 'https://image.tmdb.org/t/p/w500/lN8vL0VkGf9nTqp5mU2xJTuRfzP.jpg' },
+    { id: 8, titulo: 'Todo Mundo em Pânico', ano: 2000, genero: 'comedia', nota: 6.4, sinopse: 'Paródia de filmes de terror que mistura humor absurdo com referências a clássicos do cinema.', img: 'https://image.tmdb.org/t/p/w500/4M0j33eL2CdDnO0vLkr2o6T5x0t.jpg' },
+    { id: 9, titulo: 'Mad Max: Estrada da Fúria', ano: 2015, genero: 'acao', nota: 8.1, sinopse: 'Em um mundo pós-apocalíptico, Max une-se a Furiosa para fugir de um tirano em uma guerra pela sobrevivência.', img: 'https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcSvHYOd0E3K5T2.jpg' },
+    { id: 10, titulo: 'O Lobo de Wall Street', ano: 2013, genero: 'drama', nota: 8.2, sinopse: 'A ascensão e queda de Jordan Belfort, corretor da bolsa que enriqueceu com fraudes e excessos.', img: 'https://image.tmdb.org/t/p/w500/vFIHbiy55smzi50RmF8LQjqGQ8x.jpg' },
+    { id: 11, titulo: 'Corra!', ano: 2017, genero: 'terror', nota: 7.7, sinopse: 'Um jovem negro visita a família da namorada e descobre um segredo perturbador sobre eles.', img: 'https://image.tmdb.org/t/p/w500/tFXcEccSqfPDnN2VRoFPBqDzgDV.jpg' },
+    { id: 12, titulo: 'Superbad', ano: 2007, genero: 'comedia', nota: 7.6, sinopse: 'Dois amigos do ensino médio tentam comprar bebida para uma festa e vivem uma noite de caos.', img: 'https://image.tmdb.org/t/p/w500/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg' }
+  ];
+
+  var generoAtual = 'todos';
+  var termoBusca = '';
+
+  function filtrarPorGeneroEBusca() {
+    var termo = termoBusca.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    return FILMES.filter(function (f) {
+      var catOk = generoAtual === 'todos' || f.genero === generoAtual;
+      var buscaOk = !termo || (f.titulo + ' ' + f.genero + ' ' + f.ano).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').indexOf(termo) >= 0;
+      return catOk && buscaOk;
+    });
+  }
+
+  function renderizar() {
+    var lista = filtrarPorGeneroEBusca();
+    var grid = document.getElementById('gridFilmes');
+    var nenhum = document.getElementById('nenhum');
+
+    if (lista.length === 0) {
+      grid.innerHTML = '';
+      if (nenhum) nenhum.style.display = 'block';
+      return;
+    }
+    if (nenhum) nenhum.style.display = 'none';
+
+    var generoLabel = { acao: 'Ação', comedia: 'Comédia', drama: 'Drama', ficcao: 'Ficção científica', terror: 'Terror' };
+    grid.innerHTML = lista.map(function (f) {
+      var gen = generoLabel[f.genero] || f.genero;
+      return '<article class="card-filme" data-id="' + f.id + '">' +
+        '<div class="poster-wrap">' +
+        '<span class="nota"><i class="bi bi-star-fill"></i> ' + f.nota + '</span>' +
+        '<img src="' + (f.img || '') + '" alt="' + (f.titulo || '') + '" loading="lazy">' +
+        '</div>' +
+        '<div class="info">' +
+        '<div class="genero">' + gen + '</div>' +
+        '<h2 class="titulo">' + (f.titulo || '') + '</h2>' +
+        '<div class="ano">' + (f.ano || '') + '</div>' +
+        '<p class="sinopse">' + (f.sinopse || '') + '</p>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function filtrar() {
+    termoBusca = (document.getElementById('busca') && document.getElementById('busca').value) ? document.getElementById('busca').value.trim() : '';
+    renderizar();
+  }
+
+  document.querySelectorAll('.filtro-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filtro-btn').forEach(function (b) { b.classList.remove('ativo'); });
+      btn.classList.add('ativo');
+      generoAtual = btn.getAttribute('data-genre') || 'todos';
+      renderizar();
+    });
+  });
+
+  function entrarComo(nome) {
+    var tela = document.getElementById('telaQuemAssiste');
+    var span = document.getElementById('assistindoComo');
+    if (tela) tela.classList.add('escondida');
+    if (span) {
+      span.style.display = 'inline';
+      span.textContent = 'Assistindo como ' + nome;
+    }
+    try { sessionStorage.setItem('filmes_perfil', nome); } catch (e) { }
+    renderizar();
+  }
+
+  document.querySelector('.btn-gerenciar-perfis').addEventListener('click', function () {
+    var tela = document.getElementById('telaQuemAssiste');
+    if (tela) tela.classList.remove('escondida');
+    document.getElementById('assistindoComo').style.display = 'none';
+    try { sessionStorage.removeItem('filmes_perfil'); } catch (e) { }
+  });
+
+  (function () {
+    try {
+      var perfil = sessionStorage.getItem('filmes_perfil');
+      if (perfil) {
+        document.getElementById('telaQuemAssiste').classList.add('escondida');
+        var span = document.getElementById('assistindoComo');
+        if (span) { span.style.display = 'inline'; span.textContent = 'Assistindo como ' + perfil; }
+      }
+    } catch (e) { }
+  })();
+
+  renderizar();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfólio - Gabriel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    /* Animação de fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hover nos cards */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Botão animado */
+    .btn-animado {
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .btn-animado:hover {
+      background: oklch(58.864% 0.2259 258.8);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Avatar com animação */
+    .avatar {
+      display: block;
+      margin: 0 auto 50px auto; /* centraliza e dá espaço abaixo */
+      width: 120px;
+      height: 120px;
+      border-radius: 80%;       /* deixa redondo */
+      border: 3px solid #fff;   /* borda branca */
+      object-fit: cover;        /* ajusta sem distorcer */
+      object-position: center;  /* foca no centro da foto */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* sombra suave */
+      opacity: 0;               /* começa invisível */
+      transform: scale(0.8);    /* começa menor */
+      transition: all 1s ease;  /* animação suave */
+    }
+    .avatar.visible {
+      opacity: 1;
+      transform: scale(1);      /* cresce suavemente */
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="bg-primary text-white text-center py-5 fade-in">
+  <img src="img/avatar.jpg" alt="Meu Avatar" class="avatar">
+  <h1 id="typing">Oi, eu sou o Gabriel 👋</h1>
+  <p class="lead">Desenvolvedor web</p>
+  <a href="#projetos" class="btn btn-light btn-animado mt-3">Conheça meus projetos</a>
+</header>
+
+<!-- Sobre -->
+<section id="sobre" class="container py-5 fade-in">
+  <h2><strong>Sobre mim</strong></h2>
+  <p>
+    Desde cedo sempre gostei de tecnologia, e adoro aprender coisas novas.
+  </p>
+</section>
+
+<!-- Projetos -->
+<section id="projetos" class="bg-light py-5 fade-in">
+  <div class="container">
+    <h2>Meus projetos</h2>
+    <div class="row">
+      
+      <!-- Projeto Catálogo de Filmes -->
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="img/images.jpg" class="card-img-top" alt="Catálogo de Filmes">
+          <div class="card-body">
+            <h5 class="card-title">Catálogo de Filmes</h5>
+            <p class="card-text">
+              Um catálogo interativo de filmes com busca e filtros por gênero.
+              Cards com poster, nota, ano e sinopse. Projeto de front-end para demonstrar listagem e filtros.
+            </p>
+            <ul>
+              <li>Busca em tempo real por título ou ano</li>
+              <li>Filtro por gênero (Ação, Comédia, Drama, Ficção, Terror)</li>
+              <li>Layout responsivo com tema cinema</li>
+            </ul>
+            <a href="filmes.html" class="btn btn-primary btn-animado">Ver detalhes</a>
+          </div>
+        </div>
+      </div>
+<!-- Projeto Aplicativo de Clima -->
+<div class="col-md-4">
+  <div class="card shadow-sm">
+    <img src="img/images 2.jpg" class="card-img-top" alt="Aplicativo de Clima">
+    <div class="card-body">
+      <h5 class="card-title">Aplicativo de Clima</h5>
+      <p class="card-text">
+        Um app web que mostra a previsão do tempo em tempo real usando a API OpenWeather.
+        Permite buscar por cidade e ver temperatura, umidade e condições atuais.
+      </p>
+      <ul>
+        <li>Busca por cidade com autocomplete</li>
+        <li>Integração com API de clima</li>
+        <li>Design responsivo para mobile</li>
+      </ul>
+      <a href="appclima.html" class="btn btn-primary btn-animado">Ver detalhes</a>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Projeto Loja Virtual -->
+<div class="col-md-4">
+  <div class="card shadow-sm">
+    <img src="img/images.jpg" class="card-img-top" alt="Loja Virtual">
+    <div class="card-body">
+      <h5 class="card-title">Loja Virtual</h5>
+      <p class="card-text">
+        Um e-commerce básico com catálogo de produtos, carrinho de compras e checkout fictício.
+        Ideal para demonstrar habilidades em front-end e back-end.
+      </p>
+      <ul>
+        <li>Listagem de produtos com imagens e preços</li>
+        <li>Carrinho de compras dinâmico</li>
+        <li>Checkout com cálculo de frete e total</li>
+      </ul>
+      <a href="ecommerce.html" class="btn btn-primary btn-animado">Ver detalhes</a>
+    </div>
+  </div>
+</div>
+
+      <!-- Outros projetos podem ser adicionados aqui -->
+      
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section id="contato" class="container py-5 fade-in">
+  <h2>Vamos conversar?</h2>
+  <p>Se você curtiu meu trabalho e quer trocar uma ideia, é só me mandar uma mensagem:</p>
+  <form>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Seu nome">
+    </div>
+    <div class="mb-3">
+      <input type="email" class="form-control" placeholder="Seu email">
+    </div>
+    <div class="mb-3">
+      <textarea class="form-control" rows="4" placeholder="Sua mensagem"></textarea>
+    </div>
+    <button class="btn btn-primary btn-animado">Enviar</button>
+  </form>
+</section>
+
+<!-- Rodapé -->
+<footer class="bg-dark text-white text-center py-3 fade-in">
+  © 2026 Gabriel - Portfólio <br>
+  <a href="mailto:gabriellmeida@gmail.com" class="btn btn-light btn-animado mt-2">
+    📧 Contato: gabriellmeida@gmail.com
+  </a>
+</footer>
+
+<script>
+  // Script para ativar fade-in ao rolar a página
+  const elementos = document.querySelectorAll('.fade-in, .avatar');
+  const aparecer = () => {
+    elementos.forEach(el => {
+      const posicao = el.getBoundingClientRect().top;
+      if (posicao < window.innerHeight - 100) {
+        el.classList.add('visible');
+      }
+    });
+  };
+  window.addEventListener('scroll', aparecer);
+  window.addEventListener('load', aparecer);
+</script>
+</body>
+</html>
